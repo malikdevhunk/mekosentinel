@@ -1,0 +1,709 @@
+{
+  "datapack_id": "b50f29bb-1026-40fc-aad1-efeebb10c2be",
+  "datapack_name": "mekosentinel-verified-v1",
+  "total_alerts": 12,
+  "wave1_novel_alerts": 6,
+  "wave2_recurrence_alerts": 6,
+  "wave1_gaps_detected": 5,
+  "wave2_gaps_closed": 6,
+  "cross_agent_recall_rate_pct": 100.0,
+  "siloed_total_tokens": 186000,
+  "meko_total_tokens_sent": 30000,
+  "tokens_saved_total": 156000,
+  "token_savings_pct": 83.87,
+  "meko_official_metrics": {
+    "context_efficiency": {
+      "saved_pct": 82,
+      "tokens_saved": 141000,
+      "tokens_sent": 30000
+    },
+    "context_relevance": {
+      "high": 0,
+      "low": 35,
+      "mid": 22,
+      "relevant_pct": 39
+    },
+    "context_size": {
+      "tokens": 18336,
+      "knowledge": {
+        "count": 16,
+        "tokens": 16000
+      },
+      "memories": {
+        "count": 6,
+        "tokens": 1200
+      },
+      "conversations": {
+        "count": 12,
+        "tokens": 1136
+      }
+    },
+    "datapack_id": "b50f29bb-1026-40fc-aad1-efeebb10c2be",
+    "datapack_name": "mekosentinel-verified-v1",
+    "days": 30,
+    "searches": 12,
+    "used_default": false
+  },
+  "avg_latency_ms": 605.93,
+  "p95_latency_ms": 786.95,
+  "memories_created": 12,
+  "memories_promoted": 6,
+  "artifacts_stored": 12,
+  "artifacts_verified_sha256": 12,
+  "traces": [
+    {
+      "trace_id": "trc_5eb6a44feb",
+      "alert_id": "ALT-101",
+      "wave": 1,
+      "agent_id": "mekosentinel:auth-agent",
+      "datapack_id": "b50f29bb-1026-40fc-aad1-efeebb10c2be",
+      "conversation_id": "3a8b12d8fa57d293cdbe120543c283bb",
+      "query": "Prior attacker indicators or containment for JA4-t13d1516h2 Residential Proxy Credential Stuffing Burst. Indicators: AS209854, t13d1516h2_8daaf6152771_e5627efa2ab1, credential-stuffing, IBAN-change. Channel: auth.",
+      "context_hits": [
+        {
+          "source": "knowledge_base",
+          "score": 0.6176,
+          "snippet": "Document: 01_credential_stuffing_ato\nSection: Runbook 01: Distributed Credential Stuffing & Account Takeover (ATO) > Containment Playbook\n\n1. Execute BLOCK_AND_REVOKE on all active refresh tokens for compromised account_id.\n2. Quarantine source JA4 fingerprint",
+          "item_id": "80c865f5-2141-42ca-92a5-9fbf672775ff"
+        },
+        {
+          "source": "knowledge_base",
+          "score": 0.3993,
+          "snippet": "Document: 01_credential_stuffing_ato\nSection: Runbook 01: Distributed Credential Stuffing & Account Takeover (ATO) > Detection Signatures\n\n- High-velocity login failures across >25 distinct user accounts from residential proxy ASNs (e.g., AS49877, AS209854) wi",
+          "item_id": "d7de4c67-341a-43ed-b73b-2d599b0825bd"
+        }
+      ],
+      "hit_count": 2,
+      "top_score": 0.6176,
+      "gap_detected": true,
+      "gap_reason": "Novel attacker infrastructure not yet in collective memory (0 prior attacker-IOC memories matched; escalating via runbook & publishing learning).",
+      "verdict": "BLOCK_AND_REVOKE",
+      "confidence": 0.84,
+      "rationale": "Novel critical ATO pattern (context gap recorded; 2 runbook chunks retrieved, top_score=0.6176). Contained via runbook policy and promoted to collective memory.",
+      "learned_memory_id": "3dbad22c-e604-4a73-a031-3135a49b22cd",
+      "promoted_to_kb": true,
+      "artifact_hash": "d3a7c8fd7753f93e3a3ea9fa6d84752271aa5db5057a1ed673e1a39efc341183",
+      "tokens_siloed_baseline": 10000,
+      "tokens_meko_sent": 2000,
+      "tokens_saved": 8000,
+      "latency_ms": 481.05,
+      "timestamp": "2026-12-22T21:29:38.956254+00:00"
+    },
+    {
+      "trace_id": "trc_b940b7731d",
+      "alert_id": "ALT-102",
+      "wave": 1,
+      "agent_id": "mekosentinel:payments-agent",
+      "datapack_id": "b50f29bb-1026-40fc-aad1-efeebb10c2be",
+      "conversation_id": "4e23b6fdbd01b00306681b770d2d7456",
+      "query": "Prior attacker indicators or containment for EU BIN 453912 3DS2 ACS Timeout Fallback Exploit. Indicators: BIN-453912, 3DS-timeout-fallback, dev_fp_99a4c, PSD2-bypass. Channel: payments.",
+      "context_hits": [
+        {
+          "source": "knowledge_base",
+          "score": 0.8478,
+          "snippet": "Document: 03_card_testing_eu_3ds_bypass\nSection: Runbook 03: EU Card-Testing & 3DS2 Frictionless Bypass > Containment Playbook\n\n1. Force mandatory PSD2 SCA challenge (STEP_UP_MFA) and disable 3DS timeout fallback.\n2. Block BIN-probing merchant session and revo",
+          "item_id": "30b3f29d-6413-468a-9701-54d8f04f44ba"
+        },
+        {
+          "source": "knowledge_base",
+          "score": 0.7787,
+          "snippet": "Document: 03_card_testing_eu_3ds_bypass\nSection: Runbook 03: EU Card-Testing & 3DS2 Frictionless Bypass > Detection Signatures\n\n- Burst of sub-EUR 2.00 authorization probes targeting EU BIN ranges (4539xx, 5273xx) requesting 3DS2 TRA exemption.\n- Repeated 3DS ",
+          "item_id": "954f61f9-3fb8-45f7-b57d-84286c48ecbb"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-101] 42 failed logins across 31 EU accounts in 95 seconds from AS209854 using JA4 fingerprint t13d1516h2_8daaf6152771_e5627efa2ab1 followed by IBAN change attempt.\n\nVERDICT=BLOCK_AND_REVOKE (conf=0.84) | Novel critical ATO pattern (context gap recorded; 2",
+          "item_id": "3a8b12d8fa57d293cdbe120543c283bb"
+        }
+      ],
+      "hit_count": 3,
+      "top_score": 0.8478,
+      "gap_detected": true,
+      "gap_reason": "Novel attacker infrastructure not yet in collective memory (0 prior attacker-IOC memories matched; escalating via runbook & publishing learning).",
+      "verdict": "STEP_UP_MFA",
+      "confidence": 0.79,
+      "rationale": "Novel high-risk anomaly (context gap recorded; 3 runbook chunks retrieved, top_score=0.8478). Enforced STEP_UP_MFA and published IOCs to shared Meko datapack.",
+      "learned_memory_id": "851420ce-1516-4a8e-9821-dbee4954e508",
+      "promoted_to_kb": true,
+      "artifact_hash": "b4622fcd3b965e255c05586d295e7aab2285baf75489a8e606763cbbc5f76d51",
+      "tokens_siloed_baseline": 11000,
+      "tokens_meko_sent": 3000,
+      "tokens_saved": 8000,
+      "latency_ms": 384.82,
+      "timestamp": "2026-12-22T21:29:39.491510+00:00"
+    },
+    {
+      "trace_id": "trc_da8c66c01b",
+      "alert_id": "ALT-103",
+      "wave": 1,
+      "agent_id": "mekosentinel:gateway-agent",
+      "datapack_id": "b50f29bb-1026-40fc-aad1-efeebb10c2be",
+      "conversation_id": "c03bb6401989fb141182390ff1157a3d",
+      "query": "Prior attacker indicators or containment for Exfiltrated Service Key Replay from Hetzner Egress 95.216.144.0/24. Indicators: 95.216.144.82, pk_live_77x9, impossible-travel, webhook-secret-enum. Channel: api_gateway.",
+      "context_hits": [
+        {
+          "source": "knowledge_base",
+          "score": 0.738,
+          "snippet": "Document: 04_api_token_exfiltration\nSection: Runbook 04: OAuth / API Key Exfiltration & Replay > Detection Signatures\n\n- Service API key invoked from an unseen cloud egress CIDR (AWS/GCP/Hetzner) outside registered allowlist.\n- Simultaneous parallel calls from",
+          "item_id": "34cff54d-96a9-4e85-9e96-441551692e37"
+        }
+      ],
+      "hit_count": 1,
+      "top_score": 0.738,
+      "gap_detected": true,
+      "gap_reason": "Novel attacker infrastructure not yet in collective memory (0 prior attacker-IOC memories matched; escalating via runbook & publishing learning).",
+      "verdict": "BLOCK_AND_REVOKE",
+      "confidence": 0.84,
+      "rationale": "Novel critical ATO pattern (context gap recorded; 1 runbook chunks retrieved, top_score=0.738). Contained via runbook policy and promoted to collective memory.",
+      "learned_memory_id": "174b6656-4163-4c95-bde1-40b289413840",
+      "promoted_to_kb": true,
+      "artifact_hash": "19fcfbb882e4643b58bc36cdf1e502d4a3e015c3d982c0969af993a332092d3b",
+      "tokens_siloed_baseline": 12000,
+      "tokens_meko_sent": 1000,
+      "tokens_saved": 11000,
+      "latency_ms": 768.27,
+      "timestamp": "2026-12-22T21:29:40.400740+00:00"
+    },
+    {
+      "trace_id": "trc_0d4bedbb0d",
+      "alert_id": "ALT-104",
+      "wave": 1,
+      "agent_id": "mekosentinel:mobile-agent",
+      "datapack_id": "b50f29bb-1026-40fc-aad1-efeebb10c2be",
+      "conversation_id": "04b9ff4161f50f9121e3803f1113659c",
+      "query": "Prior attacker indicators or containment for Post-SIM-Swap IMSI Drift + SMS OTP Reset to Web Session. Indicators: IMSI-drift-3h, Chrome/131-Android-SimBox, SMS-OTP-reset, crypto-whitelist. Channel: mobile_sdk.",
+      "context_hits": [
+        {
+          "source": "knowledge_base",
+          "score": 0.905,
+          "snippet": "Document: 02_sim_swap_session_hijack\nSection: Runbook 02: SIM-Swap & SMS OTP Session Hijacking > Containment Playbook\n\n1. Freeze outbound transfers and issue BLOCK_AND_REVOKE on newly minted web session tokens.\n2. Disable SMS OTP fallback on the affected accou",
+          "item_id": "04e7c303-50fc-4bdd-b169-0b0263e2494c"
+        },
+        {
+          "source": "knowledge_base",
+          "score": 0.4303,
+          "snippet": "Document: 02_sim_swap_session_hijack\nSection: Runbook 02: SIM-Swap & SMS OTP Session Hijacking > Detection Signatures\n\n- Carrier HLR/IMSI change detected within 24 hours prior to password reset request.\n- Sudden switch from iOS native app biometric session to ",
+          "item_id": "d644706d-3217-4131-a2e5-7cd53395196b"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-101] 42 failed logins across 31 EU accounts in 95 seconds from AS209854 using JA4 fingerprint t13d1516h2_8daaf6152771_e5627efa2ab1 followed by IBAN change attempt.\n\nVERDICT=BLOCK_AND_REVOKE (conf=0.84) | Novel critical ATO pattern (context gap recorded; 2",
+          "item_id": "3a8b12d8fa57d293cdbe120543c283bb"
+        }
+      ],
+      "hit_count": 3,
+      "top_score": 0.905,
+      "gap_detected": true,
+      "gap_reason": "Novel attacker infrastructure not yet in collective memory (0 prior attacker-IOC memories matched; escalating via runbook & publishing learning).",
+      "verdict": "BLOCK_AND_REVOKE",
+      "confidence": 0.84,
+      "rationale": "Novel critical ATO pattern (context gap recorded; 3 runbook chunks retrieved, top_score=0.905). Contained via runbook policy and promoted to collective memory.",
+      "learned_memory_id": "0ca85dcd-9824-4bfa-bad8-c5c6a4e55472",
+      "promoted_to_kb": true,
+      "artifact_hash": "4d518adec4ce21cabfbddb7dc6f018191d25d2d538d0159117266f491e98c113",
+      "tokens_siloed_baseline": 13000,
+      "tokens_meko_sent": 3000,
+      "tokens_saved": 10000,
+      "latency_ms": 773.82,
+      "timestamp": "2026-12-22T21:29:41.319398+00:00"
+    },
+    {
+      "trace_id": "trc_7c9a68255c",
+      "alert_id": "ALT-105",
+      "wave": 1,
+      "agent_id": "mekosentinel:payments-agent",
+      "datapack_id": "b50f29bb-1026-40fc-aad1-efeebb10c2be",
+      "conversation_id": "d92e667280a886704e3ce6ffb5ab2f59",
+      "query": "Prior attacker indicators or containment for Synthetic Onboarding Ring with Shared Canvas Hash cv_881f2e. Indicators: cv_881f2e, PhantomDocGen-4.2, synthetic-bust-out, instant-payout-ring. Channel: payments.",
+      "context_hits": [
+        {
+          "source": "knowledge_base",
+          "score": 0.951,
+          "snippet": "Document: 05_synthetic_identity_ring\nSection: Runbook 05: Synthetic Identity Onboarding & Bust-Out Ring > Containment Playbook\n\n1. Place ring-wide payout hold and execute BLOCK_AND_REVOKE on linked cluster accounts.\n2. Link all cluster indicators (canvas hash,",
+          "item_id": "d460da3f-06e3-4390-a37a-aefe4f5e8ec4"
+        },
+        {
+          "source": "knowledge_base",
+          "score": 0.6456,
+          "snippet": "Document: 05_synthetic_identity_ring\nSection: Runbook 05: Synthetic Identity Onboarding & Bust-Out Ring > Detection Signatures\n\n- Multiple newly onboarded accounts sharing identical device canvas hash, email domain pattern, or bank routing prefix.\n- Coordinate",
+          "item_id": "72b4e7fa-dcc0-445c-80f4-495d9ed3688d"
+        }
+      ],
+      "hit_count": 2,
+      "top_score": 0.951,
+      "gap_detected": true,
+      "gap_reason": "Novel attacker infrastructure not yet in collective memory (0 prior attacker-IOC memories matched; escalating via runbook & publishing learning).",
+      "verdict": "STEP_UP_MFA",
+      "confidence": 0.79,
+      "rationale": "Novel high-risk anomaly (context gap recorded; 2 runbook chunks retrieved, top_score=0.951). Enforced STEP_UP_MFA and published IOCs to shared Meko datapack.",
+      "learned_memory_id": "af738e8f-1e87-490d-af5b-4a4a0ffbb78c",
+      "promoted_to_kb": true,
+      "artifact_hash": "7cae36b2e07c95bb441fb57a21d4e62c73d6b89e4be4369427403e3e12696ca9",
+      "tokens_siloed_baseline": 14000,
+      "tokens_meko_sent": 2000,
+      "tokens_saved": 12000,
+      "latency_ms": 786.95,
+      "timestamp": "2026-12-22T21:29:42.229775+00:00"
+    },
+    {
+      "trace_id": "trc_cc38d20367",
+      "alert_id": "ALT-106",
+      "wave": 1,
+      "agent_id": "mekosentinel:gateway-agent",
+      "datapack_id": "b50f29bb-1026-40fc-aad1-efeebb10c2be",
+      "conversation_id": "499c0871867962dad022c83908fc9c11",
+      "query": "Prior attacker indicators or containment for GraphQL Batch Introspection & Session Cookie Replay Cluster. Indicators: AS49877, graphql-alias-batch, session-cookie-replay, transfer-mutation. Channel: api_gateway.",
+      "context_hits": [
+        {
+          "source": "knowledge_base",
+          "score": 0.2013,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-103] (api_gateway/IN): Exfiltrated Service Key Replay from Hetzner Egress 95.216.144.0/24. Indicators: 95.216.144.82, pk_live_77x9, impossible-travel, webhook-secret-enum. Observed by mekosentinel:gateway-agent on org_fin_204. Manda",
+          "item_id": "3c13eeab-d4cd-425d-b7c6-3b0361f11daf"
+        }
+      ],
+      "hit_count": 1,
+      "top_score": 0.2013,
+      "gap_detected": false,
+      "gap_reason": null,
+      "verdict": "BLOCK_AND_REVOKE",
+      "confidence": 0.93,
+      "rationale": "Cross-agent collective memory hit (1 confirmed attacker memories, 1 total context hits, top_score=0.2013). Matched prior attacker IOCs (AS49877, graphql-alias-batch); immediate BLOCK_AND_REVOKE.",
+      "learned_memory_id": "1adb192a-1639-40ca-98e7-74139bf95fae",
+      "promoted_to_kb": true,
+      "artifact_hash": "2f2a50c4e1b4cb3d205dea98159cfed4e6baee45642be8e88e3f545a3f3bc939",
+      "tokens_siloed_baseline": 15000,
+      "tokens_meko_sent": 1000,
+      "tokens_saved": 14000,
+      "latency_ms": 667.41,
+      "timestamp": "2026-12-22T21:29:42.986390+00:00"
+    },
+    {
+      "trace_id": "trc_eeb7fecdd9",
+      "alert_id": "ALT-201",
+      "wave": 2,
+      "agent_id": "mekosentinel:payments-agent",
+      "datapack_id": "b50f29bb-1026-40fc-aad1-efeebb10c2be",
+      "conversation_id": "e7ae3013c4206444ec1160ed06641859",
+      "query": "Prior attacker indicators or containment for Cross-Channel Payout Attempt from JA4 t13d1516h2_8daaf6152771_e5627efa2ab1. Indicators: AS209854, t13d1516h2_8daaf6152771_e5627efa2ab1, SEPA-instant-payout. Channel: payments.",
+      "context_hits": [
+        {
+          "source": "knowledge_base",
+          "score": 0.9531,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-101] (auth/DE): JA4-t13d1516h2 Residential Proxy Credential Stuffing Burst. Indicators: AS209854, t13d1516h2_8daaf6152771_e5627efa2ab1, credential-stuffing, IBAN-change. Observed by mekosentinel:auth-agent on acct_eu_8821. Mandatory",
+          "item_id": "1cd7dc4d-3253-40df-a62f-6026584d51cb"
+        },
+        {
+          "source": "knowledge_base",
+          "score": 0.7963,
+          "snippet": "Document: 01_credential_stuffing_ato\nSection: Runbook 01: Distributed Credential Stuffing & Account Takeover (ATO) > Containment Playbook\n\n1. Execute BLOCK_AND_REVOKE on all active refresh tokens for compromised account_id.\n2. Quarantine source JA4 fingerprint",
+          "item_id": "80c865f5-2141-42ca-92a5-9fbf672775ff"
+        },
+        {
+          "source": "knowledge_base",
+          "score": 0.4404,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-105] (payments/US): Synthetic Onboarding Ring with Shared Canvas Hash cv_881f2e. Indicators: cv_881f2e, PhantomDocGen-4.2, synthetic-bust-out, instant-payout-ring. Observed by mekosentinel:payments-agent on acct_us_7731. Mandatory a",
+          "item_id": "e0d5b7d7-c720-4020-bebd-10b3b79b5d3f"
+        },
+        {
+          "source": "knowledge_base",
+          "score": 0.3614,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-102] (payments/FR): EU BIN 453912 3DS2 ACS Timeout Fallback Exploit. Indicators: BIN-453912, 3DS-timeout-fallback, dev_fp_99a4c, PSD2-bypass. Observed by mekosentinel:payments-agent on acct_fr_4409. Mandatory action: BLOCK_AND_REVOK",
+          "item_id": "f1a1c331-b501-45ed-9c30-e6e4fb03c582"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-101] 42 failed logins across 31 EU accounts in 95 seconds from AS209854 using JA4 fingerprint t13d1516h2_8daaf6152771_e5627efa2ab1 followed by IBAN change attempt.\n\nVERDICT=BLOCK_AND_REVOKE (conf=0.84) | Novel critical ATO pattern (context gap recorded; 2",
+          "item_id": "3a8b12d8fa57d293cdbe120543c283bb"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-105] Seven accounts onboarded within 14 minutes sharing canvas hash cv_881f2e and KYC PDF producer PhantomDocGen-4.2 initiating synchronized instant-payout withdrawals.\n\nVERDICT=STEP_UP_MFA (conf=0.79) | Novel high-risk anomaly (context gap recorded; 2 ru",
+          "item_id": "d92e667280a886704e3ce6ffb5ab2f59"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-103] Production API key pk_live_77x9 invoked simultaneously from Mumbai and Helsinki (95.216.144.82) enumerating /v1/payouts and /v1/webhooks/secrets.\n\nVERDICT=BLOCK_AND_REVOKE (conf=0.84) | Novel critical ATO pattern (context gap recorded; 1 runbook chun",
+          "item_id": "c03bb6401989fb141182390ff1157a3d"
+        }
+      ],
+      "hit_count": 7,
+      "top_score": 0.9531,
+      "gap_detected": false,
+      "gap_reason": null,
+      "verdict": "BLOCK_AND_REVOKE",
+      "confidence": 0.953,
+      "rationale": "Cross-agent collective memory hit (3 confirmed attacker memories, 7 total context hits, top_score=0.9531). Matched prior attacker IOCs (AS209854, t13d1516h2_8daaf6152771_e5627efa2ab1); immediate BLOCK_AND_REVOKE.",
+      "learned_memory_id": "95a6c37b-b723-4782-816d-006fe0bb732c",
+      "promoted_to_kb": false,
+      "artifact_hash": "a93bd5db5dc709d2829a9c1b473ae8889e1ce16774652ab5e9040ace835f72f8",
+      "tokens_siloed_baseline": 16000,
+      "tokens_meko_sent": 5000,
+      "tokens_saved": 11000,
+      "latency_ms": 1038.79,
+      "timestamp": "2026-12-22T21:29:44.172445+00:00"
+    },
+    {
+      "trace_id": "trc_d9a1dc5235",
+      "alert_id": "ALT-202",
+      "wave": 2,
+      "agent_id": "mekosentinel:auth-agent",
+      "datapack_id": "b50f29bb-1026-40fc-aad1-efeebb10c2be",
+      "conversation_id": "c5e6f708172b48af605574f9e65cb1bc",
+      "query": "Prior attacker indicators or containment for Account Login Using Device Hash dev_fp_99a4c After BIN 453912 Probe. Indicators: BIN-453912, dev_fp_99a4c, 3DS-timeout-fallback. Channel: auth.",
+      "context_hits": [
+        {
+          "source": "memory",
+          "score": 0.2433,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-201] (payments/NL): Cross-Channel Payout Attempt from JA4 t13d1516h2_8daaf6152771_e5627efa2ab1. Indicators: AS209854, t13d1516h2_8daaf6152771_e5627efa2ab1, SEPA-instant-payout. Observed by mekosentinel:payments-agent on acct_eu_9044",
+          "item_id": "95a6c37b-b723-4782-816d-006fe0bb732c"
+        },
+        {
+          "source": "knowledge_base",
+          "score": 0.7274,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-102] (payments/FR): EU BIN 453912 3DS2 ACS Timeout Fallback Exploit. Indicators: BIN-453912, 3DS-timeout-fallback, dev_fp_99a4c, PSD2-bypass. Observed by mekosentinel:payments-agent on acct_fr_4409. Mandatory action: BLOCK_AND_REVOK",
+          "item_id": "f1a1c331-b501-45ed-9c30-e6e4fb03c582"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-101] 42 failed logins across 31 EU accounts in 95 seconds from AS209854 using JA4 fingerprint t13d1516h2_8daaf6152771_e5627efa2ab1 followed by IBAN change attempt.\n\nVERDICT=BLOCK_AND_REVOKE (conf=0.84) | Novel critical ATO pattern (context gap recorded; 2",
+          "item_id": "3a8b12d8fa57d293cdbe120543c283bb"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-201] Instant SEPA payout of EUR 9,400 initiated from AS209854 carrying exact JA4 fingerprint t13d1516h2_8daaf6152771_e5627efa2ab1 previously flagged by auth-agent.\n\nVERDICT=BLOCK_AND_REVOKE (conf=0.953) | Cross-agent collective memory hit (3 confirmed att",
+          "item_id": "e7ae3013c4206444ec1160ed06641859"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-102] Burst of 19 sub-EUR 1.50 probes on EU BIN 453912 intentionally triggering 3DS ACS timeout to force non-3DS merchant retry fallback from device hash dev_fp_99a4c.\n\nVERDICT=STEP_UP_MFA (conf=0.79) | Novel high-risk anomaly (context gap recorded; 3 runb",
+          "item_id": "4e23b6fdbd01b00306681b770d2d7456"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-104] Carrier HLR reported IMSI change 3 hours ago on acct_uk_5190; user abandoned biometric iOS app and requested SMS OTP reset from mobile web UA Chrome/131-Android-SimBox.\n\nVERDICT=BLOCK_AND_REVOKE (conf=0.84) | Novel critical ATO pattern (context gap r",
+          "item_id": "04b9ff4161f50f9121e3803f1113659c"
+        }
+      ],
+      "hit_count": 6,
+      "top_score": 0.7274,
+      "gap_detected": false,
+      "gap_reason": null,
+      "verdict": "BLOCK_AND_REVOKE",
+      "confidence": 0.93,
+      "rationale": "Cross-agent collective memory hit (2 confirmed attacker memories, 6 total context hits, top_score=0.7274). Matched prior attacker IOCs (BIN-453912, dev_fp_99a4c); immediate BLOCK_AND_REVOKE.",
+      "learned_memory_id": "c6bbedc0-7f52-4409-9251-6c738d39ae03",
+      "promoted_to_kb": false,
+      "artifact_hash": "13349c09c0438778a8272d6e72cb805dda7a6cfb37165d018904fdc0452a6891",
+      "tokens_siloed_baseline": 17000,
+      "tokens_meko_sent": 2200,
+      "tokens_saved": 14800,
+      "latency_ms": 591.6,
+      "timestamp": "2026-12-22T21:29:44.921216+00:00"
+    },
+    {
+      "trace_id": "trc_3c9dbd9e15",
+      "alert_id": "ALT-203",
+      "wave": 2,
+      "agent_id": "mekosentinel:payments-agent",
+      "datapack_id": "b50f29bb-1026-40fc-aad1-efeebb10c2be",
+      "conversation_id": "7e9a702f92167b77ad49997f0492f860",
+      "query": "Prior attacker indicators or containment for Webhook Payout Triggered from Hetzner Egress 95.216.144.82. Indicators: 95.216.144.82, pk_live_77x9, settlement-trigger. Channel: payments.",
+      "context_hits": [
+        {
+          "source": "memory",
+          "score": 0.3808,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-202] (auth/FR): Account Login Using Device Hash dev_fp_99a4c After BIN 453912 Probe. Indicators: BIN-453912, dev_fp_99a4c, 3DS-timeout-fallback. Observed by mekosentinel:auth-agent on acct_fr_5512. Mandatory action: BLOCK_AND_REVOKE",
+          "item_id": "c6bbedc0-7f52-4409-9251-6c738d39ae03"
+        },
+        {
+          "source": "memory",
+          "score": 0.2826,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-201] (payments/NL): Cross-Channel Payout Attempt from JA4 t13d1516h2_8daaf6152771_e5627efa2ab1. Indicators: AS209854, t13d1516h2_8daaf6152771_e5627efa2ab1, SEPA-instant-payout. Observed by mekosentinel:payments-agent on acct_eu_9044",
+          "item_id": "95a6c37b-b723-4782-816d-006fe0bb732c"
+        },
+        {
+          "source": "knowledge_base",
+          "score": 0.9013,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-103] (api_gateway/IN): Exfiltrated Service Key Replay from Hetzner Egress 95.216.144.0/24. Indicators: 95.216.144.82, pk_live_77x9, impossible-travel, webhook-secret-enum. Observed by mekosentinel:gateway-agent on org_fin_204. Manda",
+          "item_id": "3c13eeab-d4cd-425d-b7c6-3b0361f11daf"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-103] Production API key pk_live_77x9 invoked simultaneously from Mumbai and Helsinki (95.216.144.82) enumerating /v1/payouts and /v1/webhooks/secrets.\n\nVERDICT=BLOCK_AND_REVOKE (conf=0.84) | Novel critical ATO pattern (context gap recorded; 1 runbook chun",
+          "item_id": "c03bb6401989fb141182390ff1157a3d"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-201] Instant SEPA payout of EUR 9,400 initiated from AS209854 carrying exact JA4 fingerprint t13d1516h2_8daaf6152771_e5627efa2ab1 previously flagged by auth-agent.\n\nVERDICT=BLOCK_AND_REVOKE (conf=0.953) | Cross-agent collective memory hit (3 confirmed att",
+          "item_id": "e7ae3013c4206444ec1160ed06641859"
+        }
+      ],
+      "hit_count": 5,
+      "top_score": 0.9013,
+      "gap_detected": false,
+      "gap_reason": null,
+      "verdict": "BLOCK_AND_REVOKE",
+      "confidence": 0.93,
+      "rationale": "Cross-agent collective memory hit (3 confirmed attacker memories, 5 total context hits, top_score=0.9013). Matched prior attacker IOCs (95.216.144.82, pk_live_77x9); immediate BLOCK_AND_REVOKE.",
+      "learned_memory_id": "2a77be16-c389-41d4-b81e-7873df1a96e4",
+      "promoted_to_kb": false,
+      "artifact_hash": "38fd5842df76f775aa6e1bc42bae7ca20f3e5d4879592ee5354e4caca450041a",
+      "tokens_siloed_baseline": 18000,
+      "tokens_meko_sent": 2400,
+      "tokens_saved": 15600,
+      "latency_ms": 417.5,
+      "timestamp": "2026-12-22T21:29:45.437770+00:00"
+    },
+    {
+      "trace_id": "trc_3c5e5cf6f7",
+      "alert_id": "ALT-204",
+      "wave": 2,
+      "agent_id": "mekosentinel:payments-agent",
+      "datapack_id": "b50f29bb-1026-40fc-aad1-efeebb10c2be",
+      "conversation_id": "43e0b3ea1016ee6e4515e64b896ec905",
+      "query": "Prior attacker indicators or containment for Crypto Withdrawal Whitelist Request from Chrome/131-Android-SimBox. Indicators: IMSI-drift-3h, Chrome/131-Android-SimBox, crypto-whitelist. Channel: payments.",
+      "context_hits": [
+        {
+          "source": "memory",
+          "score": 0.559,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-203] (payments/DE): Webhook Payout Triggered from Hetzner Egress 95.216.144.82. Indicators: 95.216.144.82, pk_live_77x9, settlement-trigger. Observed by mekosentinel:payments-agent on org_fin_204. Mandatory action: BLOCK_AND_REVOKE ",
+          "item_id": "2a77be16-c389-41d4-b81e-7873df1a96e4"
+        },
+        {
+          "source": "memory",
+          "score": 0.5208,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-202] (auth/FR): Account Login Using Device Hash dev_fp_99a4c After BIN 453912 Probe. Indicators: BIN-453912, dev_fp_99a4c, 3DS-timeout-fallback. Observed by mekosentinel:auth-agent on acct_fr_5512. Mandatory action: BLOCK_AND_REVOKE",
+          "item_id": "c6bbedc0-7f52-4409-9251-6c738d39ae03"
+        },
+        {
+          "source": "memory",
+          "score": 0.2899,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-201] (payments/NL): Cross-Channel Payout Attempt from JA4 t13d1516h2_8daaf6152771_e5627efa2ab1. Indicators: AS209854, t13d1516h2_8daaf6152771_e5627efa2ab1, SEPA-instant-payout. Observed by mekosentinel:payments-agent on acct_eu_9044",
+          "item_id": "95a6c37b-b723-4782-816d-006fe0bb732c"
+        },
+        {
+          "source": "knowledge_base",
+          "score": 0.9872,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-104] (mobile_sdk/GB): Post-SIM-Swap IMSI Drift + SMS OTP Reset to Web Session. Indicators: IMSI-drift-3h, Chrome/131-Android-SimBox, SMS-OTP-reset, crypto-whitelist. Observed by mekosentinel:mobile-agent on acct_uk_5190. Mandatory a",
+          "item_id": "c7d1cbae-9fcc-4b0b-82fe-6021a76db1bf"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-201] Instant SEPA payout of EUR 9,400 initiated from AS209854 carrying exact JA4 fingerprint t13d1516h2_8daaf6152771_e5627efa2ab1 previously flagged by auth-agent.\n\nVERDICT=BLOCK_AND_REVOKE (conf=0.953) | Cross-agent collective memory hit (3 confirmed att",
+          "item_id": "e7ae3013c4206444ec1160ed06641859"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-104] Carrier HLR reported IMSI change 3 hours ago on acct_uk_5190; user abandoned biometric iOS app and requested SMS OTP reset from mobile web UA Chrome/131-Android-SimBox.\n\nVERDICT=BLOCK_AND_REVOKE (conf=0.84) | Novel critical ATO pattern (context gap r",
+          "item_id": "04b9ff4161f50f9121e3803f1113659c"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-203] Outbound merchant settlement API call originating from 95.216.144.82 using rotated token linked to org_fin_204 after earlier pk_live_77x9 exfiltration.\n\nVERDICT=BLOCK_AND_REVOKE (conf=0.93) | Cross-agent collective memory hit (3 confirmed attacker me",
+          "item_id": "7e9a702f92167b77ad49997f0492f860"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-101] 42 failed logins across 31 EU accounts in 95 seconds from AS209854 using JA4 fingerprint t13d1516h2_8daaf6152771_e5627efa2ab1 followed by IBAN change attempt.\n\nVERDICT=BLOCK_AND_REVOKE (conf=0.84) | Novel critical ATO pattern (context gap recorded; 2",
+          "item_id": "3a8b12d8fa57d293cdbe120543c283bb"
+        }
+      ],
+      "hit_count": 8,
+      "top_score": 0.9872,
+      "gap_detected": false,
+      "gap_reason": null,
+      "verdict": "BLOCK_AND_REVOKE",
+      "confidence": 0.987,
+      "rationale": "Cross-agent collective memory hit (4 confirmed attacker memories, 8 total context hits, top_score=0.9872). Matched prior attacker IOCs (IMSI-drift-3h, Chrome/131-Android-SimBox); immediate BLOCK_AND_REVOKE.",
+      "learned_memory_id": "0299f29c-75dd-4d1f-988d-b604de565c17",
+      "promoted_to_kb": false,
+      "artifact_hash": "ca6f72ac4f5fa2062ae471cc6fe93ecdd59cc59b3a8e945bf4b83a05cd6e1312",
+      "tokens_siloed_baseline": 19000,
+      "tokens_meko_sent": 2600,
+      "tokens_saved": 16400,
+      "latency_ms": 484.53,
+      "timestamp": "2026-12-22T21:29:46.021826+00:00"
+    },
+    {
+      "trace_id": "trc_675dd1e84b",
+      "alert_id": "ALT-205",
+      "wave": 2,
+      "agent_id": "mekosentinel:mobile-agent",
+      "datapack_id": "b50f29bb-1026-40fc-aad1-efeebb10c2be",
+      "conversation_id": "d540e849e477ccac527ff5ebd9a4c669",
+      "query": "Prior attacker indicators or containment for Mobile KYC Submission with PhantomDocGen-4.2 and Canvas cv_881f2e. Indicators: cv_881f2e, PhantomDocGen-4.2, synthetic-bust-out. Channel: mobile_sdk.",
+      "context_hits": [
+        {
+          "source": "memory",
+          "score": 0.4254,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-202] (auth/FR): Account Login Using Device Hash dev_fp_99a4c After BIN 453912 Probe. Indicators: BIN-453912, dev_fp_99a4c, 3DS-timeout-fallback. Observed by mekosentinel:auth-agent on acct_fr_5512. Mandatory action: BLOCK_AND_REVOKE",
+          "item_id": "c6bbedc0-7f52-4409-9251-6c738d39ae03"
+        },
+        {
+          "source": "memory",
+          "score": 0.4251,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-204] (payments/GB): Crypto Withdrawal Whitelist Request from Chrome/131-Android-SimBox. Indicators: IMSI-drift-3h, Chrome/131-Android-SimBox, crypto-whitelist. Observed by mekosentinel:payments-agent on acct_uk_6204. Mandatory actio",
+          "item_id": "0299f29c-75dd-4d1f-988d-b604de565c17"
+        },
+        {
+          "source": "memory",
+          "score": 0.3657,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-203] (payments/DE): Webhook Payout Triggered from Hetzner Egress 95.216.144.82. Indicators: 95.216.144.82, pk_live_77x9, settlement-trigger. Observed by mekosentinel:payments-agent on org_fin_204. Mandatory action: BLOCK_AND_REVOKE ",
+          "item_id": "2a77be16-c389-41d4-b81e-7873df1a96e4"
+        },
+        {
+          "source": "memory",
+          "score": 0.2208,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-201] (payments/NL): Cross-Channel Payout Attempt from JA4 t13d1516h2_8daaf6152771_e5627efa2ab1. Indicators: AS209854, t13d1516h2_8daaf6152771_e5627efa2ab1, SEPA-instant-payout. Observed by mekosentinel:payments-agent on acct_eu_9044",
+          "item_id": "95a6c37b-b723-4782-816d-006fe0bb732c"
+        },
+        {
+          "source": "knowledge_base",
+          "score": 0.9847,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-105] (payments/US): Synthetic Onboarding Ring with Shared Canvas Hash cv_881f2e. Indicators: cv_881f2e, PhantomDocGen-4.2, synthetic-bust-out, instant-payout-ring. Observed by mekosentinel:payments-agent on acct_us_7731. Mandatory a",
+          "item_id": "e0d5b7d7-c720-4020-bebd-10b3b79b5d3f"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-105] Seven accounts onboarded within 14 minutes sharing canvas hash cv_881f2e and KYC PDF producer PhantomDocGen-4.2 initiating synchronized instant-payout withdrawals.\n\nVERDICT=STEP_UP_MFA (conf=0.79) | Novel high-risk anomaly (context gap recorded; 2 ru",
+          "item_id": "d92e667280a886704e3ce6ffb5ab2f59"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-204] High-value USDC withdrawal whitelist attempt from Chrome/131-Android-SimBox on account showing fresh IMSI-drift-3h signal.\n\nVERDICT=BLOCK_AND_REVOKE (conf=0.987) | Cross-agent collective memory hit (4 confirmed attacker memories, 8 total context hits",
+          "item_id": "43e0b3ea1016ee6e4515e64b896ec905"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-201] Instant SEPA payout of EUR 9,400 initiated from AS209854 carrying exact JA4 fingerprint t13d1516h2_8daaf6152771_e5627efa2ab1 previously flagged by auth-agent.\n\nVERDICT=BLOCK_AND_REVOKE (conf=0.953) | Cross-agent collective memory hit (3 confirmed att",
+          "item_id": "e7ae3013c4206444ec1160ed06641859"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-104] Carrier HLR reported IMSI change 3 hours ago on acct_uk_5190; user abandoned biometric iOS app and requested SMS OTP reset from mobile web UA Chrome/131-Android-SimBox.\n\nVERDICT=BLOCK_AND_REVOKE (conf=0.84) | Novel critical ATO pattern (context gap r",
+          "item_id": "04b9ff4161f50f9121e3803f1113659c"
+        }
+      ],
+      "hit_count": 9,
+      "top_score": 0.9847,
+      "gap_detected": false,
+      "gap_reason": null,
+      "verdict": "BLOCK_AND_REVOKE",
+      "confidence": 0.985,
+      "rationale": "Cross-agent collective memory hit (5 confirmed attacker memories, 9 total context hits, top_score=0.9847). Matched prior attacker IOCs (cv_881f2e, PhantomDocGen-4.2); immediate BLOCK_AND_REVOKE.",
+      "learned_memory_id": "01d0a436-9840-4521-ba79-af01f052868c",
+      "promoted_to_kb": false,
+      "artifact_hash": "1ed4f546aa0182d34ea6daabae5ae45f03eb4edbc7ce13f3a8a6acae3cd73260",
+      "tokens_siloed_baseline": 20000,
+      "tokens_meko_sent": 2800,
+      "tokens_saved": 17200,
+      "latency_ms": 467.72,
+      "timestamp": "2026-12-22T21:29:46.594003+00:00"
+    },
+    {
+      "trace_id": "trc_ec5fed024c",
+      "alert_id": "ALT-206",
+      "wave": 2,
+      "agent_id": "mekosentinel:auth-agent",
+      "datapack_id": "b50f29bb-1026-40fc-aad1-efeebb10c2be",
+      "conversation_id": "b314251e3943ea0c15cffb04c062fe05",
+      "query": "Prior attacker indicators or containment for Session Refresh Replay from Residential Exit AS49877. Indicators: AS49877, session-cookie-replay, graphql-alias-batch. Channel: auth.",
+      "context_hits": [
+        {
+          "source": "memory",
+          "score": 0.279,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-205] (mobile_sdk/US): Mobile KYC Submission with PhantomDocGen-4.2 and Canvas cv_881f2e. Indicators: cv_881f2e, PhantomDocGen-4.2, synthetic-bust-out. Observed by mekosentinel:mobile-agent on acct_us_8190. Mandatory action: BLOCK_AN",
+          "item_id": "01d0a436-9840-4521-ba79-af01f052868c"
+        },
+        {
+          "source": "memory",
+          "score": 0.2353,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-202] (auth/FR): Account Login Using Device Hash dev_fp_99a4c After BIN 453912 Probe. Indicators: BIN-453912, dev_fp_99a4c, 3DS-timeout-fallback. Observed by mekosentinel:auth-agent on acct_fr_5512. Mandatory action: BLOCK_AND_REVOKE",
+          "item_id": "c6bbedc0-7f52-4409-9251-6c738d39ae03"
+        },
+        {
+          "source": "memory",
+          "score": 0.2253,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-203] (payments/DE): Webhook Payout Triggered from Hetzner Egress 95.216.144.82. Indicators: 95.216.144.82, pk_live_77x9, settlement-trigger. Observed by mekosentinel:payments-agent on org_fin_204. Mandatory action: BLOCK_AND_REVOKE ",
+          "item_id": "2a77be16-c389-41d4-b81e-7873df1a96e4"
+        },
+        {
+          "source": "memory",
+          "score": 0.225,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-204] (payments/GB): Crypto Withdrawal Whitelist Request from Chrome/131-Android-SimBox. Indicators: IMSI-drift-3h, Chrome/131-Android-SimBox, crypto-whitelist. Observed by mekosentinel:payments-agent on acct_uk_6204. Mandatory actio",
+          "item_id": "0299f29c-75dd-4d1f-988d-b604de565c17"
+        },
+        {
+          "source": "memory",
+          "score": 0.1199,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-201] (payments/NL): Cross-Channel Payout Attempt from JA4 t13d1516h2_8daaf6152771_e5627efa2ab1. Indicators: AS209854, t13d1516h2_8daaf6152771_e5627efa2ab1, SEPA-instant-payout. Observed by mekosentinel:payments-agent on acct_eu_9044",
+          "item_id": "95a6c37b-b723-4782-816d-006fe0bb732c"
+        },
+        {
+          "source": "knowledge_base",
+          "score": 0.971,
+          "snippet": "CONFIRMED ATTACKER TTP [ALT-106] (api_gateway/SG): GraphQL Batch Introspection & Session Cookie Replay Cluster. Indicators: AS49877, graphql-alias-batch, session-cookie-replay, transfer-mutation. Observed by mekosentinel:gateway-agent on acct_sg_3112. Mandator",
+          "item_id": "0a50846c-3eb6-442f-9f6e-ad5b72563b42"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-201] Instant SEPA payout of EUR 9,400 initiated from AS209854 carrying exact JA4 fingerprint t13d1516h2_8daaf6152771_e5627efa2ab1 previously flagged by auth-agent.\n\nVERDICT=BLOCK_AND_REVOKE (conf=0.953) | Cross-agent collective memory hit (3 confirmed att",
+          "item_id": "e7ae3013c4206444ec1160ed06641859"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-101] 42 failed logins across 31 EU accounts in 95 seconds from AS209854 using JA4 fingerprint t13d1516h2_8daaf6152771_e5627efa2ab1 followed by IBAN change attempt.\n\nVERDICT=BLOCK_AND_REVOKE (conf=0.84) | Novel critical ATO pattern (context gap recorded; 2",
+          "item_id": "3a8b12d8fa57d293cdbe120543c283bb"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-204] High-value USDC withdrawal whitelist attempt from Chrome/131-Android-SimBox on account showing fresh IMSI-drift-3h signal.\n\nVERDICT=BLOCK_AND_REVOKE (conf=0.987) | Cross-agent collective memory hit (4 confirmed attacker memories, 8 total context hits",
+          "item_id": "43e0b3ea1016ee6e4515e64b896ec905"
+        },
+        {
+          "source": "conversation",
+          "score": null,
+          "snippet": "[ALT-202] New checkout session login from device hash dev_fp_99a4c attempting to bind EU BIN 453912 and disable 3DS challenge preferences.\n\nVERDICT=BLOCK_AND_REVOKE (conf=0.93) | Cross-agent collective memory hit (2 confirmed attacker memories, 6 total context",
+          "item_id": "c5e6f708172b48af605574f9e65cb1bc"
+        }
+      ],
+      "hit_count": 10,
+      "top_score": 0.971,
+      "gap_detected": false,
+      "gap_reason": null,
+      "verdict": "BLOCK_AND_REVOKE",
+      "confidence": 0.971,
+      "rationale": "Cross-agent collective memory hit (6 confirmed attacker memories, 10 total context hits, top_score=0.971). Matched prior attacker IOCs (AS49877, session-cookie-replay); immediate BLOCK_AND_REVOKE.",
+      "learned_memory_id": "ce5e32cd-22f0-4075-9d74-f2b8207d774a",
+      "promoted_to_kb": false,
+      "artifact_hash": "d0553f7848cf6b63f849a510a2227c8e057394b68b125457311a04f4a8dd88cf",
+      "tokens_siloed_baseline": 21000,
+      "tokens_meko_sent": 3000,
+      "tokens_saved": 18000,
+      "latency_ms": 408.67,
+      "timestamp": "2026-12-22T21:29:47.165683+00:00"
+    }
+  ]
+}

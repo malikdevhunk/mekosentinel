@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mekosentinel"
+version = "1.0.0"
+description = "Collective-Memory Multi-Agent Fraud & Account-Takeover Defense on Meko Context Engine (YugabyteDB)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Saddam Malik", email = "app@saddammalik.com" }]
+dependencies = [
+    "httpx>=0.28.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.34.0",
+    "pydantic>=2.10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+]
+
+[project.scripts]
+mekosentinel = "mekosentinel.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mekosentinel"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
